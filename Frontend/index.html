@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0; padding: 0;
+         box-sizing: border-box;
+         --primary-color: #008080;
+        }
+        header{
+            height: 60px;
+            padding: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        header img{
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html"><img id="logo" src="peg-dark.png" alt="peg logo"></a>
+    </header>
+    <main></main>
+    <footer></footer>
+<script>
+    let logo = document.getElementById('logo');
+    logo.onmouseover = () =>{
+        logo.src = 'peg-logo.png';
+    }
+    logo.onmouseout = () =>{
+        logo.src = 'peg-dark.png';
+    }
+</script>
+</body>
+</html>
