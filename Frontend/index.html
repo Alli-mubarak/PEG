@@ -28,12 +28,26 @@
     <footer></footer>
 <script>
     let logo = document.getElementById('logo');
+   const content = document.querySelector('main');
+   const apiUrl = 'http://localhost:2656/api/v1/post/getall';
+   fetch(apiUrl).then(response => response.json()).then(data => {
+    content.innerHTML = data.map(post => `
+    <article>
+        <h2>${post.name}</h2>
+        <p>${post.description}</p>
+        <small>Posted on ${post.createdAt}</small>
+    </article>`).join('');
+   }).catch(error => {
+    content.innerHTML = `<p> Error fetching posts: ${error.message} </p>`
+   })
+
     logo.onmouseover = () =>{
         logo.src = 'peg-logo.png';
     }
     logo.onmouseout = () =>{
         logo.src = 'peg-dark.png';
     }
+
 </script>
 </body>
 </html>
